@@ -1,0 +1,13 @@
+<svg viewBox="-20 -5 240 220" xmlns="http://www.w3.org/2000/svg" overflow="visible" role="img" aria-label="Zephra">
+  <polygon points="24,108 52,60 154,60" fill="#00C4A1"/>
+  <polygon points="24,108 154,60 34,164 70,108" fill="#00A588"/>
+  <polygon points="154,60 112,116 156,116 34,164" fill="#007D67"/>
+  <polygon points="156,116 130,164 34,164" fill="#F2A623"/>
+  <circle cx="164" cy="55" r="15" fill="#F2A623"/>
+  <circle cx="164" cy="55" r="7.5" fill="#D48B18"/>
+  <circle cx="167" cy="52" r="2.2" fill="#0F1923"/>
+  <polygon points="173,52 200,41 175,60" fill="#F2A623" opacity="0.92"/>
+  <path d="M36,162 Q10,170 -6,176" fill="none" stroke="#00C4A1" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M36,162 Q12,178 -2,190" fill="none" stroke="#00A588" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M36,162 Q16,186 6,202" fill="none" stroke="#007D67" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "source": "docs/brand/mascot-master-A.png",
+  "count": 62000,
+  "front": 45000,
+  "back": 17000,
+  "facing": "+x (bill points right, never mirror)",
+  "units": "world units, bird is 2.0 tall",
+  "scale": [
+    0.88783,
+    0.95195,
+    0.33911
+  ],
+  "bbox": {
+    "min": [
+      -0.8878,
+      -0.9478,
+      -0.3253
+    ],
+    "max": [
+      0.8873,
+      0.9519,
+      0.3391
+    ]
+  },
+  "pivots": {
+    "left": [
+      -0.0457,
+      0.1601,
+      0
+    ],
+    "right": [
+      0.3415,
+      0.1905,
+      0
+    ]
+  },
+  "axes": {
+    "left": [
+      0.4343,
+      -0.9008,
+      0
+    ],
+    "right": [
+      0.1081,
+      -0.9941,
+      0
+    ]
+  },
+  "format": {
+    "layout": "SoA",
+    "position": {
+      "type": "Int16",
+      "normalized": true,
+      "components": 3,
+      "offset": 0,
+      "note": "multiply by scale"
+    },
+    "color": {
+      "type": "Uint8",
+      "normalized": true,
+      "components": 3,
+      "offset": 372000,
+      "space": "sRGB"
+    },
+    "wing": {
+      "type": "Int8",
+      "normalized": true,
+      "components": 1,
+      "offset": 558000,
+      "note": "-1 left wing, +1 right wing, 0 body"
+    },
+    "random": {
+      "type": "Uint8",
+      "normalized": true,
+      "components": 1,
+      "offset": 620000
+    }
+  },
+  "bytes": 682000
+}

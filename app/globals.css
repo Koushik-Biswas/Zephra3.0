@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* ── Aurora Light: one palette, one type pairing ── */
+@theme {
+  --color-canvas: #fbfaf7;
+  --color-canvas-2: #f3f1ec;
+  --color-card: #ffffff;
+  --color-ink: #0e1116;
+  --color-ink-soft: #4b5058;
+  --color-ink-mute: #6b7079;
+  --color-teal: #0b7d66;
+  --color-glow: #00c4a1;
+  --color-violet: #7c6cf2;
+  --color-gold: #e29a1b;
+  --color-line: rgb(14 17 22 / 0.09);
+  --color-on-teal: #ffffff;
+  --color-gold-ink: #9a6510;
+
+  /* Kept for the 3D fallbacks */
+  --color-bone: #f4f3ef;
+  --color-obsidian: #0e1116;
+  --color-gold-deep: #b4741a;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-soft: 0 1px 1px rgb(14 17 22 / 0.03), 0 8px 24px -12px rgb(14 17 22 / 0.12), 0 32px 64px -40px rgb(14 17 22 / 0.18);
+  --shadow-lift: 0 1px 1px rgb(14 17 22 / 0.04), 0 18px 40px -16px rgb(14 17 22 / 0.2), 0 50px 90px -50px rgb(11 125 102 / 0.35);
+}
+
+/* Dark theme: the same tokens, re-stepped for a dark surface. */
+html.dark {
+  --color-canvas: #0a0c0f;
+  --color-canvas-2: #101317;
+  --color-card: #15191e;
+  --color-ink: #eef0ee;
+  --color-ink-soft: #b4b9c0;
+  --color-ink-mute: #878d95;
+  --color-teal: #2fd3b4;
+  --color-violet: #a196ff;
+  --color-gold: #f0b04a;
+  --color-gold-ink: #f0b04a;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-on-teal: #04130f;
+  --glass-bg: rgb(21 25 30 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.08);
+  --glass-ring: rgb(255 255 255 / 0.04);
+  --dot: rgb(255 255 255 / 0.07);
+  --shadow-soft: 0 1px 1px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6), 0 32px 64px -40px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 1px 1px rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.65), 0 50px 90px -50px rgb(47 211 180 / 0.3);
+  color-scheme: dark;
+}
+
+/* Circular theme reveal (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@layer base {
+  html {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 96px;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-glow);
+    color: #0e1116;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-violet);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+@utility eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility glass {
+  background: var(--glass-bg, rgb(255 255 255 / 0.66));
+  border: 1px solid var(--glass-edge, rgb(255 255 255 / 0.7));
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--glass-ring, rgb(14 17 22 / 0.05));
+}
+
+@utility card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aurora glow */
+@utility aurora {
+  background:
+    radial-gradient(40% 50% at 70% 30%, rgb(0 196 161 / 0.22), transparent 70%),
+    radial-gradient(35% 45% at 85% 60%, rgb(124 108 242 / 0.2), transparent 70%),
+    radial-gradient(30% 40% at 20% 10%, rgb(255 200 140 / 0.18), transparent 70%);
+  filter: blur(10px);
+}
+
+@utility dot-grid {
+  background-image: radial-gradient(var(--dot, rgb(14 17 22 / 0.08)) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+}
+
+/* WebGL takes over from the CSS fallbacks once the canvas is ready */
+.vis-fallback {
+  transition: opacity 0.8s ease;
+}
+html.webgl .vis-fallback {
+  opacity: 0;
+}
+
+/* Grabbable 3D objects: only once WebGL is live */
+.drag-hint {
+  opacity: 0;
+}
+html.webgl .drag-hint {
+  opacity: 1;
+}
+html.webgl .scene-anchor {
+  cursor: grab;
+}
+html.webgl .scene-anchor:active {
+  cursor: grabbing;
+}
+
+/* ── Hero showcase fallback ── */
+html.showcase .showcase-fallback {
+  display: none;
+}
+.led-band {
+  background: rgb(0 0 0 / 0.55);
+  box-shadow: 0 0 30px -6px rgb(0 214 169 / 0.5);
+}
+.led-track {
+  animation: led-scroll 28s linear infinite;
+  text-shadow: 0 0 8px rgb(0 214 169 / 0.9);
+  /* Dot-matrix: only pixels on a 3px grid light up. */
+  mask-image: radial-gradient(circle, #000 52%, transparent 58%);
+  mask-size: 3px 3px;
+}
+@keyframes led-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── CSS prism fallback (mobile, reduced motion, no WebGL) ── */
+.css-prism-stage {
+  perspective: 900px;
+}
+.css-prism {
+  --s: clamp(110px, 16vw, 190px);
+  position: relative;
+  width: var(--s);
+  height: calc(var(--s) * 1.25);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, -8deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.css-prism-spin {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: prism-spin 14s linear infinite;
+}
+.css-prism-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(11 125 102 / 0.45);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.75), rgb(0 196 161 / 0.16) 45%, rgb(124 108 242 / 0.2));
+}
+.css-prism-face:nth-child(1) {
+  transform: rotateY(0deg) translateZ(calc(var(--s) * 0.2887));
+}
+.css-prism-face:nth-child(2) {
+  transform: rotateY(120deg) translateZ(calc(var(--s) * 0.2887));
+}
+.css-prism-face:nth-child(3) {
+  transform: rotateY(240deg) translateZ(calc(var(--s) * 0.2887));
+}
+html.dark .css-prism-face {
+  border-color: rgb(47 211 180 / 0.5);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(0 196 161 / 0.18) 45%, rgb(124 108 242 / 0.22));
+}
+@keyframes prism-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+.css-beam {
+  background: linear-gradient(90deg, rgb(0 196 161 / 0), rgb(0 196 161 / 0.95) 12%, rgb(124 108 242 / 0.8) 50%, rgb(124 108 242 / 0));
+  box-shadow: 0 0 24px 4px rgb(0 196 161 / 0.25);
+}
+.css-particle {
+  animation: particle-in var(--d, 3s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes particle-in {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0.4);
+    opacity: 0;
+  }
+}
+.css-ring {
+  animation: ring-spin var(--d, 18s) linear infinite;
+}
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.css-drip {
+  animation: drip var(--d, 2.6s) cubic-bezier(0.55, 0, 1, 0.45) infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes drip {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--fall, 120px));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
